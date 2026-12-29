@@ -1,0 +1,151 @@
+/* =========================================
+   CYVORA — VULNERABILITIES
+   Dark Cyber Tech
+========================================= */
+
+/* Search, filters and sorting */
+.vulnerability-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin: 24px 0;
+  padding: 17px;
+  background: linear-gradient(145deg, #151f30, #101827);
+  border: 1px solid rgba(96, 149, 255, 0.16);
+  border-radius: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.vulnerability-toolbar input,
+.vulnerability-toolbar select,
+.vulnerability-page-size select {
+  background: #0d1727;
+  color: #f1f5f9;
+  border: 1px solid #35445b;
+  border-radius: 8px;
+  padding: 11px 13px;
+  min-width: 145px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vulnerability-toolbar input {
+  flex: 1;
+  min-width: 190px;
+}
+
+.vulnerability-toolbar input::placeholder {
+  color: #8291a7;
+}
+
+.vulnerability-toolbar input:focus,
+.vulnerability-toolbar select:focus,
+.vulnerability-page-size select:focus {
+  border-color: #3478f6;
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.14);
+}
+
+.vulnerability-toolbar select option,
+.vulnerability-page-size select option {
+  background: #151f30;
+  color: #f1f5f9;
+}
+
+/* Pagination */
+.vulnerability-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 18px;
+  padding: 18px;
+  background: #151f30;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.vulnerability-page-size,
+.vulnerability-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.vulnerability-page-size label {
+  color: #aab8ca;
+  font-size: 13px;
+}
+
+.vulnerability-page-size select {
+  min-width: 75px;
+  padding: 8px 10px;
+}
+
+/* Pagination buttons */
+.vulnerability-page-controls button {
+  background: #1a2940;
+  color: #e2eaf5;
+  border: 1px solid #354761;
+  border-radius: 8px;
+  padding: 9px 15px;
+  cursor: pointer;
+  font-weight: 550;
+  transition: all 0.22s ease;
+}
+
+.vulnerability-page-controls button:hover:not(:disabled) {
+  background: rgba(52, 120, 246, 0.14);
+  border-color: #3478f6;
+  color: #78a8ff;
+  transform: translateY(-1px);
+}
+
+.vulnerability-page-controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .vulnerability-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+
+  .vulnerability-toolbar input,
+  .vulnerability-toolbar select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .vulnerability-pagination {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px;
+  }
+
+  .vulnerability-page-size {
+    justify-content: space-between;
+  }
+
+  .vulnerability-page-controls {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .vulnerability-page-controls button {
+    flex: 1;
+  }
+}
+
+/* Arabic RTL */
+[dir="rtl"] .vulnerability-toolbar,
+[dir="rtl"] .vulnerability-pagination {
+  direction: rtl;
+}

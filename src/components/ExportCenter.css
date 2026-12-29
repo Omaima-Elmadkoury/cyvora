@@ -1,0 +1,219 @@
+/* =========================================
+   CYVORA — EXPORT CENTER
+   Dark Cyber Tech
+========================================= */
+
+.export-center {
+  padding: 28px;
+  color: #f1f5f9;
+  min-height: 100%;
+}
+
+/* Header */
+.export-header {
+  margin-bottom: 32px;
+}
+
+.export-tag {
+  display: inline-block;
+  color: #22c7d6;
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+
+.export-header h2 {
+  margin: 10px 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -0.5px;
+}
+
+.export-header p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Main export card */
+.export-card {
+  position: relative;
+  max-width: 680px;
+  padding: 34px;
+  background: linear-gradient(145deg, #1a2940, #101827);
+  border: 1px solid rgba(96, 149, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.export-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30px;
+  right: 30px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #3478f6,
+    #22c7d6,
+    transparent
+  );
+}
+
+/* Export icon */
+.export-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(52, 120, 246, 0.13);
+  color: #78a8ff;
+  border: 1px solid rgba(96, 149, 255, 0.22);
+  border-radius: 14px;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+/* Labels */
+.export-card label {
+  display: block;
+  color: #e2eaf5;
+  font-size: 14px;
+  margin-bottom: 11px;
+  font-weight: 650;
+}
+
+/* Dataset selector */
+.export-card select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #354761;
+  border-radius: 9px;
+  background: #0d1727;
+  color: #f1f5f9;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.export-card select:focus {
+  border-color: #3478f6;
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.14);
+}
+
+.export-card select option {
+  background: #151f30;
+  color: #f1f5f9;
+}
+
+/* Export information */
+.export-note {
+  color: #aab8ca;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 19px 0 25px;
+  padding: 13px 15px;
+  background: rgba(34, 199, 214, 0.07);
+  border-left: 3px solid #22c7d6;
+  border-radius: 5px;
+}
+
+/* Export buttons */
+.export-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.export-btn {
+  flex: 1;
+  min-width: 150px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.22s ease,
+              box-shadow 0.22s ease,
+              background 0.22s ease;
+}
+
+.export-btn span {
+  margin-right: 8px;
+  font-size: 17px;
+}
+
+/* CSV */
+.csv-btn {
+  background: linear-gradient(135deg, #3478f6, #245bc7);
+  color: #ffffff;
+}
+
+.csv-btn:hover {
+  background: linear-gradient(135deg, #6095ff, #3478f6);
+  box-shadow: 0 6px 18px rgba(52, 120, 246, 0.24);
+  transform: translateY(-2px);
+}
+
+/* PDF */
+.pdf-btn {
+  background: #1a2940;
+  color: #e2eaf5;
+  border: 1px solid #405570;
+}
+
+.pdf-btn:hover {
+  background: #223650;
+  border-color: #22c7d6;
+  color: #22c7d6;
+  box-shadow: 0 6px 18px rgba(34, 199, 214, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .export-center {
+    padding: 17px;
+  }
+
+  .export-header h2 {
+    font-size: 23px;
+  }
+
+  .export-card {
+    padding: 23px 19px;
+    border-radius: 13px;
+  }
+
+  .export-buttons {
+    flex-direction: column;
+  }
+
+  .export-btn {
+    width: 100%;
+  }
+}
+
+/* Arabic RTL */
+[dir="rtl"] .export-center {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .export-note {
+  border-left: none;
+  border-right: 3px solid #22c7d6;
+}
+
+[dir="rtl"] .export-btn span {
+  margin-right: 0;
+  margin-left: 8px;
+}
