@@ -189,6 +189,45 @@ const translations = {
       assignedTo: 'المسؤول',
       dueDate: 'تاريخ الاستحقاق'
     }
+  },
+
+  es: {
+    title: 'Centro de exportación de datos',
+    subtitle: 'Exporta tus datos e informes de ciberseguridad.',
+    choose: 'Seleccionar categoría de datos',
+    assets: 'Activos digitales',
+    vulnerabilities: 'Vulnerabilidades',
+    incidents: 'Incidentes de seguridad',
+    risks: 'Evaluaciones de riesgos',
+    actions: 'Acciones de remediación',
+    csv: 'Exportar CSV',
+    pdf: 'Exportar PDF',
+    note: 'Selecciona una categoría y el formato de exportación que prefieras.',
+    noData: 'No hay datos disponibles para exportar.',
+    success: 'La exportación se ha completado correctamente.',
+    error: 'Se ha producido un error durante la exportación.',
+    headers: {
+      assetName: 'Nombre del activo',
+      assetType: 'Tipo de activo',
+      ipAddress: 'Dirección IP',
+      operatingSystem: 'Sistema operativo',
+      criticality: 'Criticidad',
+      status: 'Estado',
+      description: 'Descripción',
+      title: 'Título',
+      assetId: 'ID del activo',
+      severity: 'Gravedad',
+      discoveryDate: 'Fecha de descubrimiento',
+      incidentType: 'Tipo de incidente',
+      incidentDate: 'Fecha del incidente',
+      vulnerabilityId: 'ID de vulnerabilidad',
+      likelihood: 'Probabilidad',
+      impact: 'Impacto',
+      score: 'Puntuación de riesgo',
+      assessmentDate: 'Fecha de evaluación',
+      assignedTo: 'Responsable',
+      dueDate: 'Fecha límite'
+    }
   }
 };
 

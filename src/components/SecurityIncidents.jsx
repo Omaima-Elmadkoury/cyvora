@@ -40,6 +40,7 @@ const labels = {
     subtitle: 'Detect, record and monitor security incidents.',
     total: 'Total Incidents',
     edit: 'Edit Incident',
+    editButton: 'Edit',
     add: 'Report New Incident',
     incidentTitle: 'Incident Title',
     asset: 'Affected Digital Asset',
@@ -108,6 +109,7 @@ const labels = {
     subtitle: 'Détectez, enregistrez et surveillez les incidents de sécurité.',
     total: 'Total des incidents',
     edit: "Modifier l'incident",
+    editButton: 'Modifier',
     add: 'Signaler un nouvel incident',
     incidentTitle: "Titre de l'incident",
     asset: 'Actif numérique concerné',
@@ -176,6 +178,7 @@ const labels = {
     subtitle: 'اكتشاف الحوادث الأمنية وتسجيلها ومراقبتها.',
     total: 'إجمالي الحوادث',
     edit: 'تعديل الحادث',
+    editButton: 'تعديل',
     add: 'الإبلاغ عن حادث جديد',
     incidentTitle: 'عنوان الحادث',
     asset: 'الأصل الرقمي المتأثر',
@@ -237,6 +240,75 @@ const labels = {
     ],
     severities: ['منخفض', 'متوسط', 'مرتفع', 'حرج'],
     statuses: ['مفتوح', 'قيد التحقيق', 'تم الحل']
+  },
+
+  es: {
+    title: 'Incidentes de seguridad',
+    subtitle: 'Detecta, registra y supervisa los incidentes de seguridad.',
+    total: 'Total de incidentes',
+    edit: 'Editar incidente',
+    editButton: 'Editar',
+    add: 'Informar de un nuevo incidente',
+    incidentTitle: 'Título del incidente',
+    asset: 'Activo digital afectado',
+    selectAsset: 'Seleccionar un activo',
+    type: 'Tipo de incidente',
+    severity: 'Gravedad',
+    date: 'Fecha del incidente',
+    status: 'Estado',
+    description: 'Descripción',
+    save: 'Guardar cambios',
+    cancel: 'Cancelar',
+    records: 'Registro de incidentes',
+    search: 'Buscar incidentes...',
+    actions: 'Acciones',
+    delete: 'Eliminar',
+    details: 'Detalles',
+    back: 'Volver a los incidentes',
+    exportCSV: 'Exportar CSV',
+    exportPDF: 'Exportar PDF',
+    noData: 'No se encontraron incidentes.',
+    invalidAsset: 'Selecciona un activo digital válido.',
+    added: '¡Incidente añadido correctamente!',
+    updated: '¡Incidente actualizado correctamente!',
+    deleted: '¡Incidente eliminado correctamente!',
+    confirmDelete: '¿Deseas eliminar este incidente de seguridad?',
+    unknown: 'Activo desconocido',
+    all: 'Todos',
+    filterSeverity: 'Filtrar por gravedad',
+    filterStatus: 'Filtrar por estado',
+    filterAsset: 'Filtrar por activo',
+    sortBy: 'Ordenar por',
+    sortTitle: 'Título del incidente',
+    sortSeverity: 'Gravedad',
+    sortDate: 'Fecha del incidente',
+    sortStatus: 'Estado',
+    sortAsset: 'Nombre del activo',
+    ascending: 'Ascendente',
+    descending: 'Descendente',
+    perPage: 'Filas por página',
+    page: 'Página',
+    of: 'de',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    showing: 'Mostrando',
+    results: 'resultados',
+    reset: 'Restablecer filtros',
+    requiredTitle: 'El título del incidente es obligatorio.',
+    requiredAsset: 'Selecciona un activo afectado.',
+    requiredDate: 'La fecha del incidente es obligatoria.',
+    invalidDate: 'Introduce una fecha válida para el incidente.',
+    notAvailable: 'No disponible',
+    types: [
+      'Inicio de sesión sospechoso',
+      'Ataque de malware',
+      'Filtración de datos',
+      'Phishing',
+      'Acceso no autorizado',
+      'Otro'
+    ],
+    severities: ['Baja', 'Media', 'Alta', 'Crítica'],
+    statuses: ['Abierto', 'En investigación', 'Resuelto']
   }
 };
 
@@ -588,7 +660,6 @@ function SecurityIncidents({ language = 'en' }) {
     );
   }
 
-  // Dedicated incident details view.
   if (selectedIncident) {
     const currentIncident = incidents.find(
       item => String(item.id) === String(selectedIncident.id)
@@ -969,11 +1040,7 @@ function SecurityIncidents({ language = 'en' }) {
                         className="incident-edit"
                         onClick={() => handleEdit(item)}
                       >
-                        {language === 'ar'
-                          ? 'تعديل'
-                          : language === 'fr'
-                            ? 'Modifier'
-                            : 'Edit'}
+                        {t.editButton}
                       </button>
 
                       <button

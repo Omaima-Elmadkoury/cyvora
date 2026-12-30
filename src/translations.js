@@ -48,5 +48,22 @@ export const translations = {
     pendingActions: "الإجراءات المعلقة",
     securityScore: "مؤشر الأمن السيبراني",
     language: "اللغة"
+  },
+
+  es: {
+    dashboard: "Panel de control",
+    assets: "Activos digitales",
+    vulnerabilities: "Vulnerabilidades",
+    incidents: "Incidentes de seguridad",
+    risks: "Evaluaciones de riesgos",
+    actions: "Acciones correctivas",
+    logout: "Cerrar sesión",
+    totalAssets: "Total de activos",
+    openVulnerabilities: "Vulnerabilidades abiertas",
+    activeIncidents: "Incidentes activos",
+    criticalRisks: "Riesgos críticos",
+    pendingActions: "Acciones pendientes",
+    securityScore: "Puntuación de seguridad informática",
+    language: "Idioma"
   }
 };

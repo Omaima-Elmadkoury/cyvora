@@ -41,6 +41,7 @@ const labels = {
     subtitle: "Manage and monitor your organization's digital assets.",
     total: 'Total',
     edit: 'Edit Asset',
+    editButton: 'Edit',
     addNew: 'Add New Asset',
     name: 'Asset Name',
     type: 'Asset Type',
@@ -85,6 +86,9 @@ const labels = {
     noDescription: 'No description available.',
     nameRequired: 'Asset name is required.',
     osRequired: 'Operating system is required.',
+    exportError: 'PDF export failed.',
+    exampleName: 'Example: Main Server',
+    osPlaceholder: 'Linux / Windows',
     types: ['Server', 'Computer', 'Database', 'Application', 'Network Device'],
     statuses: ['Active', 'Inactive', 'Under Maintenance'],
     levels: ['Low', 'Medium', 'High', 'Critical']
@@ -95,6 +99,7 @@ const labels = {
     subtitle: 'Gérez et surveillez les actifs numériques de votre organisation.',
     total: 'Total',
     edit: "Modifier l'actif",
+    editButton: 'Modifier',
     addNew: 'Ajouter un actif',
     name: "Nom de l'actif",
     type: "Type d'actif",
@@ -135,10 +140,13 @@ const labels = {
     next: 'Suivant',
     details: 'Détails',
     back: "Retour à l'inventaire",
-    exportPDF: 'Exporter PDF',
+    exportPDF: 'Exporter en PDF',
     noDescription: 'Aucune description disponible.',
     nameRequired: "Le nom de l'actif est obligatoire.",
     osRequired: "Le système d'exploitation est obligatoire.",
+    exportError: "Échec de l'exportation PDF.",
+    exampleName: 'Exemple : Serveur principal',
+    osPlaceholder: 'Linux / Windows',
     types: ['Serveur', 'Ordinateur', 'Base de données', 'Application', 'Équipement réseau'],
     statuses: ['Actif', 'Inactif', 'En maintenance'],
     levels: ['Faible', 'Moyenne', 'Élevée', 'Critique']
@@ -149,6 +157,7 @@ const labels = {
     subtitle: 'إدارة ومراقبة الأصول الرقمية للمؤسسة.',
     total: 'الإجمالي',
     edit: 'تعديل الأصل',
+    editButton: 'تعديل',
     addNew: 'إضافة أصل جديد',
     name: 'اسم الأصل',
     type: 'نوع الأصل',
@@ -193,9 +202,70 @@ const labels = {
     noDescription: 'لا يوجد وصف متاح.',
     nameRequired: 'اسم الأصل مطلوب.',
     osRequired: 'نظام التشغيل مطلوب.',
+    exportError: 'فشل تصدير ملف PDF.',
+    exampleName: 'مثال: الخادم الرئيسي',
+    osPlaceholder: 'Linux / Windows',
     types: ['خادم', 'حاسوب', 'قاعدة بيانات', 'تطبيق', 'جهاز شبكة'],
     statuses: ['نشط', 'غير نشط', 'قيد الصيانة'],
     levels: ['منخفض', 'متوسط', 'مرتفع', 'حرج']
+  },
+
+  es: {
+    title: 'Activos digitales',
+    subtitle: 'Gestiona y supervisa los activos digitales de tu organización.',
+    total: 'Total',
+    edit: 'Editar activo',
+    editButton: 'Editar',
+    addNew: 'Añadir nuevo activo',
+    name: 'Nombre del activo',
+    type: 'Tipo de activo',
+    ip: 'Dirección IP',
+    os: 'Sistema operativo',
+    criticality: 'Criticidad',
+    status: 'Estado',
+    description: 'Descripción',
+    save: 'Guardar cambios',
+    add: 'Añadir activo',
+    cancel: 'Cancelar',
+    inventory: 'Inventario de activos',
+    search: 'Buscar por nombre, tipo, IP o sistema...',
+    actions: 'Acciones',
+    delete: 'Eliminar',
+    noAssets: 'No se encontraron activos.',
+    invalidIP: 'Introduce una dirección IPv4 válida.',
+    updated: '¡Activo actualizado correctamente!',
+    added: '¡Activo añadido correctamente!',
+    deleted: '¡Activo eliminado correctamente!',
+    confirmDelete: '¿Estás seguro de que deseas eliminar este activo?',
+    filterType: 'Filtrar por tipo',
+    filterCriticality: 'Filtrar por criticidad',
+    filterStatus: 'Filtrar por estado',
+    all: 'Todos',
+    sortBy: 'Ordenar por',
+    sortName: 'Nombre',
+    sortType: 'Tipo',
+    sortIP: 'Dirección IP',
+    sortCriticality: 'Criticidad',
+    sortStatus: 'Estado',
+    ascending: 'Ascendente',
+    descending: 'Descendente',
+    rowsPerPage: 'Filas por página',
+    page: 'Página',
+    of: 'de',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    details: 'Detalles',
+    back: 'Volver al inventario',
+    exportPDF: 'Exportar PDF',
+    noDescription: 'No hay ninguna descripción disponible.',
+    nameRequired: 'El nombre del activo es obligatorio.',
+    osRequired: 'El sistema operativo es obligatorio.',
+    exportError: 'Error al exportar el archivo PDF.',
+    exampleName: 'Ejemplo: Servidor principal',
+    osPlaceholder: 'Linux / Windows',
+    types: ['Servidor', 'Ordenador', 'Base de datos', 'Aplicación', 'Dispositivo de red'],
+    statuses: ['Activo', 'Inactivo', 'En mantenimiento'],
+    levels: ['Baja', 'Media', 'Alta', 'Crítica']
   }
 };
 
@@ -393,7 +463,7 @@ function DigitalAssets({ language = 'en' }) {
       );
     } catch (error) {
       console.error('CYVORA asset PDF export error:', error);
-      alert(t.error || 'PDF export failed.');
+      alert(t.exportError);
     }
   }
 
@@ -608,7 +678,7 @@ function DigitalAssets({ language = 'en' }) {
               name="assetName"
               value={form.assetName}
               onChange={handleChange}
-              placeholder="Example: Main Server"
+              placeholder={t.exampleName}
               required
             />
             {errors.assetName && (
@@ -657,7 +727,7 @@ function DigitalAssets({ language = 'en' }) {
               name="operatingSystem"
               value={form.operatingSystem}
               onChange={handleChange}
-              placeholder="Linux / Windows"
+              placeholder={t.osPlaceholder}
               required
             />
             {errors.operatingSystem && (
@@ -873,11 +943,7 @@ function DigitalAssets({ language = 'en' }) {
                         className="asset-edit"
                         onClick={() => handleEdit(asset)}
                       >
-                        {language === 'ar'
-                          ? 'تعديل'
-                          : language === 'fr'
-                            ? 'Modifier'
-                            : 'Edit'}
+                        {t.editButton}
                       </button>
 
                       <button

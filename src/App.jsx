@@ -110,6 +110,37 @@ const translations = {
     dashboardSubtitle: 'مرحباً بك في لوحة معلومات الأمن السيبراني.',
     admin: 'المسؤول',
     user: 'المستخدم'
+  },
+
+  es: {
+    dashboard: 'Panel de control',
+    assets: 'Activos digitales',
+    vulnerabilities: 'Vulnerabilidades',
+    incidents: 'Incidentes de seguridad',
+    risks: 'Evaluaciones de riesgos',
+    actions: 'Acciones correctivas',
+    exportCenter: 'Centro de exportación',
+    logout: 'Cerrar sesión',
+    totalAssets: 'Total de activos',
+    openVulnerabilities: 'Vulnerabilidades abiertas',
+    activeIncidents: 'Incidentes activos',
+    criticalRisks: 'Riesgos críticos',
+    pendingActions: 'Acciones pendientes',
+    securityScore: 'Puntuación de seguridad',
+    language: 'Idioma',
+    mainMenu: 'MENÚ PRINCIPAL',
+    welcome: 'Bienvenido a',
+    loginSubtitle: 'Inicia sesión para gestionar la seguridad de tu organización.',
+    email: 'Correo electrónico',
+    emailPlaceholder: 'Introduce tu correo electrónico',
+    password: 'Contraseña',
+    passwordPlaceholder: 'Introduce tu contraseña',
+    signIn: 'Iniciar sesión',
+    invalidLogin: 'Correo electrónico o contraseña incorrectos.',
+    securityPlatform: 'Plataforma de ciberseguridad',
+    dashboardSubtitle: 'Bienvenido a tu panel de ciberseguridad.',
+    admin: 'Administrador',
+    user: 'Usuario'
   }
 };
 
@@ -277,6 +308,7 @@ function App() {
             <option value="en">English</option>
             <option value="fr">Français</option>
             <option value="ar">العربية</option>
+            <option value="es">Español</option>
           </select>
         </header>
 
@@ -379,6 +411,7 @@ function App() {
               <option value="en">English</option>
               <option value="fr">Français</option>
               <option value="ar">العربية</option>
+              <option value="es">Español</option>
             </select>
 
             <span> ● {displayedUser}</span>

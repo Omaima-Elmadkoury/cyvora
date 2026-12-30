@@ -149,6 +149,42 @@ const labels = {
       Medium: 'متوسطة',
       Low: 'منخفضة'
     }
+  },
+
+  es: {
+    heading: 'Análisis de seguridad',
+    subtitle: 'Vista gráfica de los datos de seguridad de tu organización.',
+    incidentsByType: 'Incidentes por tipo',
+    vulnerabilitiesBySeverity: 'Vulnerabilidades por gravedad',
+    risksByAsset: 'Evaluaciones de riesgos por activo',
+    incidentsOverTime: 'Incidentes a lo largo del tiempo',
+    performance: 'Rendimiento en ciberseguridad',
+    incidentLabel: 'Incidentes de seguridad',
+    riskLabel: 'Evaluaciones de riesgos',
+    performanceLabel: 'Rendimiento (%)',
+    assetInventory: 'Integridad del inventario de activos',
+    vulnerabilityManagement: 'Gestión de vulnerabilidades',
+    incidentResponse: 'Respuesta a incidentes',
+    riskTreatment: 'Tratamiento de riesgos',
+    remediation: 'Remediación',
+    noIncidents: 'No hay datos de incidentes disponibles.',
+    noVulnerabilities: 'No hay datos de vulnerabilidades disponibles.',
+    noAssets: 'No hay datos de activos disponibles.',
+    noIncidentDates: 'No hay fechas de incidentes disponibles.',
+    periodFilter: 'Filtrar por período',
+    allPeriods: 'Todos los períodos',
+    day: 'Hoy',
+    week: 'Últimos 7 días',
+    month: 'Este mes',
+    year: 'Este año',
+    typeFilter: 'Filtrar por tipo de incidente',
+    allTypes: 'Todos los tipos',
+    severity: {
+      Critical: 'Crítica',
+      High: 'Alta',
+      Medium: 'Media',
+      Low: 'Baja'
+    }
   }
 };
 
@@ -380,7 +416,9 @@ function SecurityCharts({ language = 'en' }) {
       ? 'fr-FR'
       : language === 'ar'
         ? 'ar-MA'
-        : 'en-US';
+        : language === 'es'
+          ? 'es-ES'
+          : 'en-US';
 
   filteredData.incidents.forEach((incident) => {
     if (!incident.incidentDate) return;
